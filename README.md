@@ -32,3 +32,12 @@ MVP client cabinet for RackTables.
 2. Insert client:
    `INSERT INTO client_account (name, login, password_hash) VALUES (...)`
 3. Bind RackTables tags in `client_account_tag`
+
+## Helper scripts
+
+- List RackTables tags:
+  `php scripts/list_racktables_tags.php`
+- Filter tags by text:
+  `php scripts/list_racktables_tags.php customer`
+- Create portal client with tags:
+  `php scripts/create_client.php "Acme Ltd" acme "StrongPass123" "12,34,56"`
