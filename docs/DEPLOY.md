@@ -39,3 +39,22 @@ git log --oneline -n 5
 git checkout <previous_stable_commit>
 sudo systemctl restart php8.3-fpm
 sudo systemctl reload nginx
+
+14. Automated deploy from local machine
+
+Run from local repository:
+
+./scripts/deploy-c.sh racktables@client.colobix.net
+
+Useful options:
+
+./scripts/deploy-c.sh racktables@client.colobix.net --dry-run
+./scripts/deploy-c.sh racktables@client.colobix.net --skip-migrate
+./scripts/deploy-c.sh racktables@client.colobix.net --branch develop
+
+Notes:
+
+- Backup is created on remote host in /var/backups/client-portal
+- The script runs git pull --ff-only on the remote checkout
+- The script restarts only php8.3-fpm and reloads only nginx
+- Remote user must be allowed to run sudo systemctl restart php8.3-fpm and sudo systemctl reload nginx

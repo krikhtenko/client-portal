@@ -5,8 +5,20 @@ ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 MIGRATIONS_DIR="${ROOT_DIR}/database/migrations"
 
 if [[ -f "${ROOT_DIR}/.env" ]]; then
-  # shellcheck disable=SC1091
-  source "${ROOT_DIR}/.env"
+  while IFS='=' read -r key value; do
+    [[ -z "${key}" ]] && continue
+    [[ "${key}" =~ ^[[:space:]]*# ]] && continue
+
+    key="$(echo "${key}" | xargs)"
+    value="${value:-}"
+    value="${value%$'\r'}"
+
+    if [[ "${value}" =~ ^\".*\"$ || "${value}" =~ ^\'.*\'$ ]]; then
+      value="${value:1:-1}"
+    fi
+
+    export "${key}=${value}"
+  done < "${ROOT_DIR}/.env"
 fi
 
 : "${PORTAL_DB_HOST:=127.0.0.1}"
