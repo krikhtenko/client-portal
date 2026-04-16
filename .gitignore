@@ -1,0 +1,7 @@
+.env
+.env.*
+/vendor/
+/node_modules/
+/.idea/
+/.vscode/
+*.log
